@@ -200,13 +200,14 @@ print (train_data['TotalOfSpecialRequests'].value_counts())
 print (test_data['TotalOfSpecialRequests'].value_counts()) #No issues with this feature.
 print (train_data['ReservationStatus'].value_counts())
 print (test_data['ReservationStatus'].value_counts()) # No issues with this feature. 
-# weird column with 864 unique values.
-print (train_data['ReservationStatusDate'].value_counts())
-print (test_data['ReservationStatusDate'].value_counts())
-print (train_data['ReservationStatusDate'].nunique())
-print (test_data['ReservationStatusDate'].nunique()) 
-print(booking_data['ReservationStatusDate'].nunique())
+# # weird column with 864 unique values.
+# # print (train_data['ReservationStatusDate'].value_counts())
+# # print (test_data['ReservationStatusDate'].value_counts())
+# # print (train_data['ReservationStatusDate'].nunique())
+# # print (test_data['ReservationStatusDate'].nunique()) 
+# print(booking_data['ReservationStatusDate'].nunique())
 
 # Save proprocessed train and test data to CSV files
 train_data.to_csv("data/train_preprocessed.csv", index=False)
 test_data.to_csv("data/test_preprocessed.csv", index=False)
+print (booking_data[booking_data['Country'] != "PRT"]['IsCanceled' ].value_counts())
