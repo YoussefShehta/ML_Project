@@ -6,17 +6,16 @@ from sklearn.model_selection import StratifiedKFold, cross_validate
 from xgboost import XGBClassifier
 
 from src.classification.classification_pipeline import build_cancellation_pipeline
-from src.features.classification_features import LEAKAGE_COLUMNS
+from src.features.classification_features import LEAKAGE_COLUMNS, TARGET
 
-target_feature = "IsCanceled"
 train_df = pd.read_csv(r"data/train_preprocessed.csv")
 test_df = pd.read_csv(r"data/test_preprocessed.csv")
 print(train_df.head())
 
-x_train = train_df.drop([target_feature] + LEAKAGE_COLUMNS, axis=1)
-y_train = train_df[target_feature]
-x_test = test_df.drop([target_feature] + LEAKAGE_COLUMNS, axis=1)
-y_test = test_df[target_feature]
+x_train = train_df.drop([TARGET] + LEAKAGE_COLUMNS, axis=1)
+y_train = train_df[TARGET]
+x_test = test_df.drop([TARGET] + LEAKAGE_COLUMNS, axis=1)
+y_test = test_df[TARGET]
 
 seed = 42
 cv = StratifiedKFold(n_splits=8, shuffle=True, random_state=seed)
