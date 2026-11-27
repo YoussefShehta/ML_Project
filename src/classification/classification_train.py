@@ -23,7 +23,7 @@ cv = StratifiedKFold(n_splits=8, shuffle=True, random_state=seed)
 scoring = ["accuracy", "precision", "recall", "f1", "roc_auc"]
 
 models = {
-    "LogisticRegression": LogisticRegression(max_iter=1000, random_state=seed),
+    "LogisticRegression": LogisticRegression(max_iter=1000, random_state=seed, n_jobs=-1),
     "RandomForest": RandomForestClassifier(random_state=seed, n_jobs=-1),
     "XGBoost": XGBClassifier(random_state=seed, eval_metric="logloss", n_jobs=-1),
 }

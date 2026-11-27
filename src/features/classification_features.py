@@ -8,7 +8,7 @@ NUMERIC_FEATURES = [
     "LeadTime", "ArrivalDateYear", "ArrivalDateWeekNumber",
     "ArrivalDateDayOfMonth", "StaysInWeekendNights", "StaysInWeekNights",
     "Adults", "Children", "Babies", "IsRepeatedGuest",
-    "PreviousCancellations", "PreviousBookingsNotCanceled", "TotalOfSpecialRequests",
+    "PreviousCancellations", "PreviousBookingsNotCanceled",  "TotalOfSpecialRequests", 
 ]
 
 # Known at booking time, categorical (will be encoded)
@@ -26,7 +26,8 @@ LEAKAGE_COLUMNS = [
     "DaysInWaitingList",         # only known once the booking is confirmed
     "RequiredCarParkingSpaces",  # may be decided after booking
     "ADR",                       # may change after booking
-    "Country",                   
+    "Country", 
+                  
 ]
 
 # -------------------------------------------

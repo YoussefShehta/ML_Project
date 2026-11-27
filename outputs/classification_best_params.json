@@ -1,0 +1,32 @@
+{
+  "LogisticRegression": {
+    "cv_roc_auc": 0.7841299992973718,
+    "params": {
+      "C": 0.5066966900201715,
+      "penalty": "l1"
+    }
+  },
+  "RandomForest": {
+    "cv_roc_auc": 0.8343587472027407,
+    "params": {
+      "n_estimators": 200,
+      "max_depth": 19,
+      "min_samples_split": 10,
+      "min_samples_leaf": 3,
+      "max_features": 0.5
+    }
+  },
+  "XGBoost": {
+    "cv_roc_auc": 0.8356585355527844,
+    "params": {
+      "n_estimators": 200,
+      "max_depth": 9,
+      "learning_rate": 0.09582796684199775,
+      "subsample": 0.8545359829378285,
+      "colsample_bytree": 0.7902368131052755,
+      "min_child_weight": 1,
+      "gamma": 1.4602295808286914,
+      "reg_lambda": 0.012202920776401468
+    }
+  }
+}
