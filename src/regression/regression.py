@@ -4,6 +4,7 @@ from sklearn.linear_model import LinearRegression
 from sklearn.pipeline import Pipeline
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from src.regression.regression_preprocessing import load_regression_data
+from sklearn.model_selection import cross_val_score
 
 # Load data and preprocessing steps
 X_train, X_test, y_train, y_test, preprocessor = load_regression_data()
@@ -14,6 +15,17 @@ model = Pipeline(steps=[
 ])
 # Train the Linear Regression model
 model.fit(X_train, y_train)
+# Evaluate the model using 5-fold cross-validation
+cv_scores = cross_val_score(
+    model,
+    X_train,
+    y_train,
+    cv=5,
+    scoring="neg_mean_absolute_error",
+    n_jobs=1
+)
+
+print("Cross-Validation MAE:", -cv_scores.mean())
 # Make predictions on the testing data
 y_pred = model.predict(X_test)
 
