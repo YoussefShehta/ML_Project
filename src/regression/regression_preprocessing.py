@@ -10,20 +10,29 @@ def load_regression_data():
     train_data = pd.read_csv("data/train_preprocessed.csv")
     test_data = pd.read_csv("data/test_preprocessed.csv")
 
+    
+
     # Select the target variable
     y_train = train_data["ADR"]
     y_test = test_data["ADR"]
 
     # Remove columns that should not be used for prediction
     columns_to_drop = [
-        "ADR",
-        "IsCanceled",
-        "AssignedRoomType",
-        "BookingChanges",
-        "ReservationStatus",
-        "ReservationStatusDate",
-        "DaysInWaitingList"
+    "ADR",
+    "IsCanceled",
+    "ReservationStatus",
+    "ReservationStatusDate",
+    "DepositType",
+    "AssignedRoomType"
+]
+
+    missing_columns = [
+        col for col in columns_to_drop
+        if col not in train_data.columns or col not in test_data.columns
     ]
+
+    if missing_columns:
+        raise ValueError(f"Missing columns: {missing_columns}")
 
     # Select input features
     X_train = train_data.drop(columns=columns_to_drop)
@@ -37,6 +46,12 @@ def load_regression_data():
     categorical_features = X_train.select_dtypes(
         include=["object", "str", "category"]
     ).columns.tolist()
+
+    print("\nNumerical features:")
+    print(numerical_features)
+
+    print("\nCategorical features:")
+    print(categorical_features)
 
     # Preprocess numerical features
     numerical_transformer = Pipeline(steps=[

@@ -5,6 +5,7 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from src.regression.regression_preprocessing import load_regression_data
 from sklearn.model_selection import GridSearchCV
 from sklearn.model_selection import train_test_split
+import pandas as pd
 
 # Load regression data
 X_train, X_test, y_train, y_test, preprocessor = load_regression_data()
@@ -167,6 +168,44 @@ print("Best Validation MAE:", best_mae)
 # FINAL MODEL TRAINING
 
 best_model.fit(X_train, y_train)
+# FEATURE IMPORTANCE ANALYSIS
+
+# Extract feature names after preprocessing
+fitted_preprocessor = best_model.named_steps["preprocessor"]
+feature_names = fitted_preprocessor.get_feature_names_out()
+
+# Get Random Forest feature importance
+importances = best_model.named_steps["regressor"].feature_importances_
+
+# Combine importance of encoded columns belonging to the same original feature
+feature_importance = {}
+
+for feature in X_train.columns:
+    matching_indices = [
+        i for i, name in enumerate(feature_names)
+        if name == f"num__{feature}"
+        or name.startswith(f"cat__{feature}_")
+    ]
+
+    feature_importance[feature] = sum(importances[i] for i in matching_indices)
+
+# Create and sort the results
+importance_df = pd.DataFrame({
+    "Feature": feature_importance.keys(),
+    "Importance": feature_importance.values()
+})
+
+importance_df = importance_df.sort_values(
+    by="Importance",
+    ascending=False
+)
+
+importance_df["Importance (%)"] = importance_df["Importance"] * 100
+
+print("\nTuned Random Forest Feature Importance:")
+print(
+    importance_df[["Feature", "Importance (%)"]].to_string(index=False)
+)
 
 y_pred = best_model.predict(X_test)
 
