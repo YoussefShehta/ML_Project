@@ -148,8 +148,6 @@ polynomial_model = Pipeline(steps=[
     ("regressor", LinearRegression())
 ])
 
-# Train the model
-polynomial_model.fit(X_train, y_train)
 # Evaluate using 5-fold cross-validation
 polynomial_cv_scores = cross_val_score(
     polynomial_model,
@@ -159,6 +157,15 @@ polynomial_cv_scores = cross_val_score(
     scoring="neg_mean_absolute_error",
     n_jobs=1
 )
+
+print("\nPolynomial Regression Results")
+print("Cross-Validation MAE:", -polynomial_cv_scores.mean())
+
+# Train the final model on all training data
+polynomial_model.fit(X_train, y_train)
+
+# Make predictions
+polynomial_y_pred = polynomial_model.predict(X_test)
 
 print("\nPolynomial Regression Results")
 print("Cross-Validation MAE:", -polynomial_cv_scores.mean())

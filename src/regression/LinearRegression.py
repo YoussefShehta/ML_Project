@@ -13,8 +13,6 @@ model = Pipeline(steps=[
     ("preprocessor", preprocessor),
     ("regressor", LinearRegression())
 ])
-# Train the Linear Regression model
-model.fit(X_train, y_train)
 # Evaluate the model using 5-fold cross-validation
 cv_scores = cross_val_score(
     model,
@@ -26,6 +24,10 @@ cv_scores = cross_val_score(
 )
 
 print("Cross-Validation MAE:", -cv_scores.mean())
+
+# Train the Linear Regression model on all training data
+model.fit(X_train, y_train)
+
 # Make predictions on the testing data
 y_pred = model.predict(X_test)
 
@@ -65,3 +67,9 @@ plt.xlabel("Actual ADR")
 plt.ylabel("Predicted ADR")
 plt.title("Actual vs Predicted ADR")
 plt.show()
+
+# untuned linear regression Results:
+# MAE: 15.1573
+# MSE: 478.2086
+# RMSE: 21.8680
+# R2 Score: 0.7106
