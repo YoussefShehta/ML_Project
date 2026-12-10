@@ -2,9 +2,9 @@ import pandas as pd
 from sklearn.pipeline import Pipeline
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
-from sklearn.preprocessing import OneHotEncoder
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-def load_regression_data():
+def load_regression_data(scale_numeric=False, dense_output=False):
 
     # Load the datasets
     train_data = pd.read_csv("data/train_preprocessed.csv")
@@ -39,14 +39,23 @@ def load_regression_data():
     ).columns.tolist()
 
     # Preprocess numerical features
-    numerical_transformer = Pipeline(steps=[
+    numerical_steps = [
         ("imputer", SimpleImputer(strategy="median"))
-    ])
+    ]
+    if scale_numeric:
+        numerical_steps.append(("scaler", StandardScaler()))
+    numerical_transformer = Pipeline(steps=numerical_steps)
 
     # Preprocess categorical features
     categorical_transformer = Pipeline(steps=[
         ("imputer", SimpleImputer(strategy="constant", fill_value="Unknown")),
-        ("onehot", OneHotEncoder(handle_unknown="ignore"))
+        (
+            "onehot",
+            OneHotEncoder(
+                handle_unknown="ignore",
+                sparse_output=not dense_output
+            )
+        )
     ])
 
     # Combine both preprocessing steps

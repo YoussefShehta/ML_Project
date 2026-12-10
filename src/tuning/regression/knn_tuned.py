@@ -12,7 +12,9 @@ from src.regression.regression_preprocessing import load_regression_data
 set_config(working_memory=256)
 
 # Load data and preprocessing steps
-X_train, X_test, y_train, y_test, preprocessor = load_regression_data()
+X_train, X_test, y_train, y_test, preprocessor = load_regression_data(
+    scale_numeric=True
+)
 
 cv = KFold(n_splits=5, shuffle=True, random_state=42)
 
@@ -56,7 +58,7 @@ print("Best CV R2 Score:", study.best_value)
 # Train the best model on the full training data
 best_model = Pipeline(steps=[
     ("preprocessor", preprocessor),
-    ("regressor", KNeighborsRegressor(**study.best_params))
+    ("regressor", KNeighborsRegressor(algorithm="brute", **study.best_params))
 ])
 best_model.fit(X_train, y_train)
 
@@ -75,10 +77,10 @@ print("RMSE:", rmse_optuna)
 print("R2 Score:", r2_optuna)
 
 # Optuna KNN Results:
-# MAE: 16.477261152214737
-# MSE: 661.8538033227131
-# RMSE: 25.72651945605377
-# R2 Score: 0.5994247354516763
+# MAE: 12.374949942300194
+# MSE: 407.83407807214746
+# RMSE: 20.194902279341374
+# R2 Score: 0.7531656645388869
 
 # #--------------------------------------------------------------------------
 
@@ -96,7 +98,9 @@ print("R2 Score:", r2_optuna)
 # set_config(working_memory=256)
 
 # # Load data and preprocessing steps
-# X_train, X_test, y_train, y_test, preprocessor = load_regression_data()
+# X_train, X_test, y_train, y_test, preprocessor = load_regression_data(
+#     scale_numeric=True
+# )
 
 # # Create KNN pipeline with the existing preprocessing
 # knn_model = Pipeline(steps=[
@@ -147,10 +151,10 @@ print("R2 Score:", r2_optuna)
 # print("R2 Score:", r2_random)
 
 # # Randomized Search KNN Results:
-# # MAE: 16.477261152214737
-# # MSE: 661.8538033227131
-# # RMSE: 25.72651945605377
-# # R2 Score: 0.5994247354516763
+# # MAE: 12.40959689118399
+# # MSE: 407.9587614741804
+# # RMSE: 20.19798904530301
+# # R2 Score: 0.753090202123315
 
 # #--------------------------------------------------------------------------
 
@@ -167,7 +171,9 @@ print("R2 Score:", r2_optuna)
 # set_config(working_memory=256)
 
 # # Load data and preprocessing steps
-# X_train, X_test, y_train, y_test, preprocessor = load_regression_data()
+# X_train, X_test, y_train, y_test, preprocessor = load_regression_data(
+#     scale_numeric=True
+# )
 
 # # Create KNN pipeline with the existing preprocessing
 # knn_model = Pipeline(steps=[
@@ -214,8 +220,9 @@ print("R2 Score:", r2_optuna)
 # print("RMSE:", rmse)
 # print("R2 Score:", r2)
 
+
 # # GridSearch KNN Results:
-# # MAE: 16.473674091742918
-# # MSE: 668.7868326078282
-# # RMSE: 25.86091322068554
-# # R2 Score: 0.5952286425591617
+# # MAE: 12.374949942300194
+# # MSE: 407.83407807214746
+# # RMSE: 20.194902279341374
+# # R2 Score: 0.7531656645388869

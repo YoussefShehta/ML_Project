@@ -7,7 +7,9 @@ from src.regression.regression_preprocessing import load_regression_data
 
 
 # Load data and preprocessing steps
-X_train, X_test, y_train, y_test, preprocessor = load_regression_data()
+X_train, X_test, y_train, y_test, preprocessor = load_regression_data(
+    scale_numeric=True
+)
 
 # Untuned KNN
 knn_model = Pipeline(steps=[

@@ -13,7 +13,7 @@ X_train, X_test, y_train, y_test, preprocessor = load_regression_data()
 # Untuned Decision Tree
 decision_tree_model = Pipeline(steps=[
     ("preprocessor", preprocessor),
-    ("regressor", DecisionTreeRegressor())
+    ("regressor", DecisionTreeRegressor(random_state=42))
 ])
 
 # Train Decision Tree

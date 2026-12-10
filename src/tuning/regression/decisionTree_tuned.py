@@ -1,17 +1,14 @@
+#RANDOMIZED SEARCH DECISION TREE
 from sklearn.tree import DecisionTreeRegressor
 from sklearn.pipeline import Pipeline
 from src.regression.regression_preprocessing import load_regression_data
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 import numpy as np
-
-#RANDOMIZED SEARCH DECISION TREE
-# from sklearn.model_selection import GridSearchCV
+from sklearn.model_selection import RandomizedSearchCV
+from scipy.stats import randint
 
 # Load data and preprocessing steps
 X_train, X_test, y_train, y_test, preprocessor = load_regression_data()
-
-from sklearn.model_selection import RandomizedSearchCV
-from scipy.stats import randint
 
 
 # Create Decision Tree Pipeline
@@ -75,13 +72,22 @@ print("RMSE:", rmse)
 print("R2 Score:", r2)
 
 # Randomized Search Decision Tree Results:
-# MAE: 12.459106862200029
-# MSE: 428.5576209773988
-# RMSE: 20.701633292506145
-# R2 Score: 0.743853136970945
+# MAE: 10.911965033611065
+# MSE: 348.9844542547045
+# RMSE: 18.68112561530232
+# R2 Score: 0.7887833545950507
 
 #--------------------------------------------------------------------------------------------------------------
-# GRID SEARCH DECISION TREE
+# # GRID SEARCH DECISION TREE
+# from sklearn.tree import DecisionTreeRegressor
+# from sklearn.pipeline import Pipeline
+# from src.regression.regression_preprocessing import load_regression_data
+# from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+# import numpy as np
+# from sklearn.model_selection import GridSearchCV
+
+# # # Load data and preprocessing steps
+# X_train, X_test, y_train, y_test, preprocessor = load_regression_data()
 
 # # Hyperparameters to tune
 # param_grid = {
@@ -114,10 +120,6 @@ print("R2 Score:", r2)
 # # Get the best cross-validation score
 # print("Best CV R2 Score:", grid_search.best_score_)
 
-
-# from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
-# import numpy as np
-
 # # Get the best model
 # best_model = grid_search.best_estimator_
 
@@ -136,18 +138,23 @@ print("R2 Score:", r2)
 # print("RMSE:", rmse)
 # print("R2 Score:", r2)
 
-# MAE: 12.65067950147727
-# MSE: 454.3841287793915
-# RMSE: 21.316287875223292
-# R2 Score: 0.7284167554141585
+# # MAE: 10.905951276085938
+# # MSE: 361.614862084636
+# # RMSE: 19.016173697267178
+# # R2 Score: 0.7811390244840379
 
 #---------------------------------------------------------------------------------------------------------------------
-#Optuna Decision Tree
-
+# #Optuna Decision Tree
+# from sklearn.tree import DecisionTreeRegressor
+# from sklearn.pipeline import Pipeline
+# from src.regression.regression_preprocessing import load_regression_data
+# from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+# import numpy as np
 # import optuna
 # from sklearn.model_selection import cross_val_score
-# from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
+# # # Load data and preprocessing steps
+# X_train, X_test, y_train, y_test, preprocessor = load_regression_data()
 
 # # Define the objective function
 # def objective(trial):
@@ -234,8 +241,8 @@ print("R2 Score:", r2)
 # print("RMSE:", rmse)
 # print("R2 Score:", r2)
 
-#Optuna Decision Tree Results:
-# MAE: 12.837492428154592
-# MSE: 442.09653145778077
-# RMSE: 21.026091682901527
-# R2 Score: 0.7357609942143379
+# # Optuna Decision Tree Results:
+# # MAE: 10.8835590834092
+# # MSE: 351.94043141243617
+# # RMSE: 18.76007546393234
+# # R2 Score: 0.7869943018978951
