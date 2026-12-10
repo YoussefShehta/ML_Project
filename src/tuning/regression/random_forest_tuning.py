@@ -186,4 +186,4 @@ print("R2 Score:", r2)
 # MAE: 8.3349
 # MSE: 236.8709
 # RMSE: 15.3906
-# R2 Score: 0.8566
+# R2 Score: 0.8566 
