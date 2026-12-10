@@ -65,3 +65,9 @@ plt.xlabel("Actual ADR")
 plt.ylabel("Predicted ADR")
 plt.title("Actual vs Predicted ADR")
 plt.show()
+
+# untuned linear regression Results:
+# MAE: 15.1073
+# MSE: 474.6861
+# RMSE: 21.7873
+# R2 Score: 0.7127
