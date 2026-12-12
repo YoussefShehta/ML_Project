@@ -1,0 +1,2 @@
+model,threshold,test_accuracy,test_precision,test_recall,test_f1,test_roc_auc,test_pr_auc
+classification_XGBoost_tuned,0.5,0.7796289284361985,0.6181568088033013,0.7050517728271102,0.6587510993843447,0.8378878091868658,0.7299730369667079
