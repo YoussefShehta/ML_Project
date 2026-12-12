@@ -18,7 +18,7 @@ def load_data(path):
 x_train, y_train = load_data("data/train_preprocessed.csv")
 
 
-def evaluate_model(name, model):
+def evaluate_model(name, model, results_path=RESULTS_PATH):
     pipe = build_cancellation_pipeline(model)
     cv_results = cross_validate(
         pipe,
@@ -42,17 +42,20 @@ def evaluate_model(name, model):
     row["fit_time_s"] = cv_results["fit_time"].mean()
     print(f"fit time (s): {row['fit_time_s']:.4f}")
 
-    save_result(row)
+    save_result(row, results_path)
+    return row
 
 
-def save_result(row):
+def save_result(row, results_path=RESULTS_PATH):
     results = pd.DataFrame([row])
-    if RESULTS_PATH.exists():
-        old = pd.read_csv(RESULTS_PATH)
+    old = pd.DataFrame()
+    if results_path.exists() and results_path.read_text().strip():
+        old = pd.read_csv(results_path)
+    if not old.empty:
         results = pd.concat([old[old["model"] != row["model"]], results])
     results = results.sort_values("cv_roc_auc", ascending=False)
 
-    RESULTS_PATH.parent.mkdir(exist_ok=True)
-    results.to_csv(RESULTS_PATH, index=False)
+    results_path.parent.mkdir(exist_ok=True)
+    results.to_csv(results_path, index=False)
     print("\n--- Comparison so far (CV ROC-AUC) ---")
     print(results[["model", "cv_roc_auc", "cv_f1"]].to_string(index=False))

@@ -1,32 +1,32 @@
 {
   "LogisticRegression": {
-    "cv_roc_auc": 0.7841299992973718,
+    "tuning_cv_roc_auc": 0.7876903833508042,
     "params": {
-      "C": 0.5066966900201715,
-      "penalty": "l1"
+      "C": 3.4702669886504163,
+      "penalty": "l2"
     }
   },
   "RandomForest": {
-    "cv_roc_auc": 0.8343587472027407,
+    "tuning_cv_roc_auc": 0.8372598502118255,
     "params": {
-      "n_estimators": 200,
-      "max_depth": 19,
-      "min_samples_split": 10,
-      "min_samples_leaf": 3,
+      "n_estimators": 250,
+      "max_depth": 21,
+      "min_samples_split": 3,
+      "min_samples_leaf": 5,
       "max_features": 0.5
     }
   },
   "XGBoost": {
-    "cv_roc_auc": 0.8356585355527844,
+    "tuning_cv_roc_auc": 0.83913939188064,
     "params": {
-      "n_estimators": 200,
-      "max_depth": 9,
-      "learning_rate": 0.09582796684199775,
-      "subsample": 0.8545359829378285,
-      "colsample_bytree": 0.7902368131052755,
+      "n_estimators": 400,
+      "max_depth": 8,
+      "learning_rate": 0.03887383370752332,
+      "subsample": 0.7743675360587353,
+      "colsample_bytree": 0.8158978394931129,
       "min_child_weight": 1,
-      "gamma": 1.4602295808286914,
-      "reg_lambda": 0.012202920776401468
+      "gamma": 1.8815194316268438,
+      "reg_lambda": 0.04442588454801048
     }
   }
 }
