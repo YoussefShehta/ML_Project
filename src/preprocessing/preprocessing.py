@@ -1,3 +1,4 @@
+# ====================================================================================
 # =================================
 # Initial comments for preprcessing
 # =================================
@@ -12,7 +13,7 @@
 #DaysInWaitingList is 0 for 96% of rows. Convert to a binary flag.
 #Lead times over 500 days (455 rows) and stays over 30 nights (15 rows) are rare but plausible, cap them rather than delete.
 
-#Feature engineering ideas:
+#Feature engineering ideas for future:
 #TotalNights, TotalGuests, HasKids, RoomTypeChanged
 #An actual arrival date, which gives weekday and season
 #Total cost (ADR × TotalNights)
@@ -22,7 +23,7 @@
 #Stratify on IsCanceled.
 
 #Duplicates and Categorical encoding 
-
+# ====================================================================================
 
 # Import the required libraries
 import pandas as pd
@@ -54,34 +55,43 @@ booking_data = booking_data[
 # Convert "NULL" in ['Company'] into "Unknown" as a category
 booking_data['Company'] = booking_data['Company'].str.replace('NULL', 'Unknown', regex=False)
 # print (booking_data['Company'].value_counts())
-# print (booking_data.shape)
 
 # Remove row with ADR 5400 [Very outlier]
 booking_data = booking_data[
     ~(
         ((booking_data['ADR'] == 5400)))
 ]
-# print (booking_data.shape)
 
 # drop duplicates
 booking_data.drop_duplicates(inplace=True)
 # print(booking_data.shape)
+
+# For Analysis
 # print (booking_data['Babies'].value_counts())
 
-# Convert 'ReservationStatusDate' to datetime format.
+# Convert 'ReservationStatusDate' to datetime format to be easy for analysis and computation.
 booking_data['ReservationStatusDate'] = pd.to_datetime(booking_data['ReservationStatusDate'], errors='coerce')
 
 print (booking_data['AssignedRoomType'].value_counts())
 print (booking_data['ReservedRoomType'].value_counts())
-# Clip extreme outliers in non-continous numeric columuns to specific upper limit
-# booking_data['Babies'] = booking_data['Babies'].clip(upper=1)
-# booking_data['Children'] = booking_data['Children'].clip(upper=2)  
+
+
+# Split the data into train and test sets 
 train_data, test_data = train_test_split(
     booking_data, 
     test_size=0.2, 
     random_state=42, 
     stratify=booking_data['IsCanceled']
 ) 
+
+# Remove outliers from babies
+train_data = train_data[train_data['Babies'] <2]
+
+
+# ============================================
+# Some Prints for anlysis
+# ============================================
+
 # print (train_data.columns)
 # print (train_data['ArrivalDateYear'].value_counts()) 
 # print (train_data['ArrivalDateMonth'].value_counts()) 
@@ -92,26 +102,24 @@ train_data, test_data = train_test_split(
 # print (train_data['Adults'].value_counts())
 # print (train_data['Children'].value_counts())
 # print (train_data['Babies'].value_counts())
-
-# Remove outliers from babies
-train_data = train_data[train_data['Babies'] <2]
-
-# 'Meal', 'Country', 'MarketSegment', 'DistributionChannel',
-#        'IsRepeatedGuest', 'PreviousCancellations',
-#        'PreviousBookingsNotCanceled', 'ReservedRoomType', 'AssignedRoomType',
-#        'BookingChanges', 'DepositType', 'Agent', 'Company',
-#        'DaysInWaitingList', 'CustomerType', 'ADR', 'RequiredCarParkingSpaces',
-#        'TotalOfSpecialRequests', 'ReservationStatus', 'ReservationStatusDate'
 # print (train_data['Meal'].value_counts())
 # print (test_data['Meal'].value_counts())
 # print (train_data['Country'].value_counts())
 # print (test_data['Country'].value_counts())
+
+
 # Handle rare countries
 threshold = 0.02
 country_proportions = train_data['Country'].value_counts(normalize=True)
 frequent_countries = country_proportions[country_proportions >= threshold].index.tolist()
 train_data['Country'] = train_data['Country'].apply(lambda val: val if val in frequent_countries else 'Other')
 test_data['Country'] = test_data['Country'].apply(lambda val: val if val in frequent_countries else 'Other')
+
+
+# ============================================
+# Some Prints for anlysis
+# ============================================
+
 # print (train_data['Country'].value_counts())
 # print (test_data['Country'].value_counts())
 # print (train_data['MarketSegment'].value_counts())
@@ -122,21 +130,31 @@ test_data['Country'] = test_data['Country'].apply(lambda val: val if val in freq
 # print (test_data['IsRepeatedGuest'].value_counts())
 # print (train_data['PreviousCancellations'].value_counts())
 # print (test_data['PreviousCancellations'].value_counts())
+
+
 #Remove outluers from PreviousCancellations
 train_data = train_data[train_data['PreviousCancellations'] <= 6]
-# print (train_data['PreviousBookingsNotCanceled'].value_counts())
-# print (test_data['PreviousBookingsNotCanceled'].value_counts())
 
+# print (train_data['PreviousBookingsNotCanceled'].value_counts())
 # print (train_data[train_data['PreviousBookingsNotCanceled'] >= 5]['ADR'].count())
+
+
 # Handle outliers in PreviousBookingsNotCanceled by clipping to a maximum value of 5
 max_val = 7
 train_data['PreviousBookingsNotCanceled'] = train_data['PreviousBookingsNotCanceled'].clip(upper=max_val)
 test_data['PreviousBookingsNotCanceled'] = test_data['PreviousBookingsNotCanceled'].clip(upper=max_val) 
+
+
+# ============================================
+# Some Prints for anlysis
+# ============================================
+
 # print (train_data['PreviousBookingsNotCanceled'].value_counts())
 # print (test_data['PreviousBookingsNotCanceled'].value_counts())
 # print (train_data['ReservedRoomType'].value_counts())
 # print (test_data['ReservedRoomType'].value_counts())
 
+# Group rare room types into 'Other' across train and test sets for ReservedRoomType and AssignedRoomType.
 frequent_rooms = ['A', 'D', 'F', 'E', 'B', 'G']
 train_data['ReservedRoomType'] = train_data['ReservedRoomType'].apply(lambda val: val if val in frequent_rooms else 'Other')
 test_data['ReservedRoomType'] = test_data['ReservedRoomType'].apply(lambda val: val if val in frequent_rooms else 'Other')
@@ -145,25 +163,30 @@ frequent_assigned_rooms = ['A', 'D', 'E', 'F', 'B', 'G', 'C', 'K']
 train_data['AssignedRoomType'] = train_data['AssignedRoomType'].apply(lambda val: val if val in frequent_assigned_rooms else 'Other')
 test_data['AssignedRoomType'] = test_data['AssignedRoomType'].apply(lambda val: val if val in frequent_assigned_rooms else 'Other')
 
-print ("=" * 80)
-print ("train_data['AssignedRoomType']".center(80))
-print ("=" * 80)
-print (train_data['AssignedRoomType'].value_counts())
 
-print ("=" * 80)
-print ("train_data['ReservedRoomType']".center(80))
-print ("=" * 80)
-print (train_data['ReservedRoomType'].value_counts())
+# ============================================
+# Some Prints for anlysis
+# ============================================
 
-print ("=" * 80)
-print ("test_data['AssignedRoomType']".center(80))
-print ("=" * 80)
-print (test_data['AssignedRoomType'].value_counts())
+# print ("=" * 80)
+# print ("train_data['AssignedRoomType']".center(80))
+# print ("=" * 80)
+# print (train_data['AssignedRoomType'].value_counts())
 
-print ("=" * 80)
-print ("test_data['ReservedRoomType']".center(80))
-print ("=" * 80)
-print (test_data['ReservedRoomType'].value_counts())
+# print ("=" * 80)
+# print ("train_data['ReservedRoomType']".center(80))
+# print ("=" * 80)
+# print (train_data['ReservedRoomType'].value_counts())
+
+# print ("=" * 80)
+# print ("test_data['AssignedRoomType']".center(80))
+# print ("=" * 80)
+# print (test_data['AssignedRoomType'].value_counts())
+
+# print ("=" * 80)
+# print ("test_data['ReservedRoomType']".center(80))
+# print ("=" * 80)
+# print (test_data['ReservedRoomType'].value_counts())
 
 # print (train_data['BookingChanges'].value_counts())
 # print (test_data['BookingChanges'].value_counts()) 
@@ -172,12 +195,15 @@ max_val = 5
 train_data['BookingChanges'] = train_data['BookingChanges'].clip(upper=max_val)
 test_data['BookingChanges'] = test_data['BookingChanges'].clip(upper=max_val)
 
-# print (train_data['DepositType'].value_counts())
-# print (test_data['DepositType'].value_counts()) 
-
+# Settings to display full data fame for easier review
 pd.set_option('display.max_rows', None)       
 pd.set_option('display.max_columns', None)     
 pd.set_option('display.max_colwidth', None)
+
+# ============================================
+# Some Prints for anlysis
+# ============================================
+
 # print (train_data['Agent'].value_counts())
 # print (test_data['Agent'].value_counts()) 
 # print (train_data['Agent'].nunique())
@@ -194,29 +220,35 @@ def clean_agent(val):
 
 train_data['Agent'] = train_data['Agent'].apply(clean_agent)
 test_data['Agent'] = test_data['Agent'].apply(clean_agent) 
+
+# ============================================
+# Some Prints for anlysis
+# ============================================
+
 # print (train_data['Agent'].value_counts())
 # print (test_data['Agent'].value_counts()) 
 # print (train_data['Agent'].nunique())
 # print (test_data['Agent'].nunique())   
-
 # print (train_data['Company'].value_counts())
 # print (test_data['Company'].value_counts()) 
 # print (train_data['Company'].nunique())
 # print (test_data['Company'].nunique())   
 
+# Group infrequent company IDs into 'Other_company' across train and test sets.
 frequent_companies = ['Unknown', '40', '45', '153', '219', '174', '233', '51']
-
 train_data['Company'] = train_data['Company'].apply(lambda val: val if val in frequent_companies else 'Other_company')
 test_data['Company'] = test_data['Company'].apply(lambda val: val if val in frequent_companies else 'Other_company') 
-# print (train_data['CustomerType'].value_counts())
-# print (test_data['CustomerType'].value_counts()) # No issues with this feature 
-# print (train_data['RequiredCarParkingSpaces'].value_counts())
-# print (test_data['RequiredCarParkingSpaces'].value_counts()) 
+
 
 # Required car parking spaces with values 2, 3 are very rare. with only 5 values in  the train set so, we will remove them to avoid noise. 
 max_parking = 1
 train_data['RequiredCarParkingSpaces'] = train_data['RequiredCarParkingSpaces'].clip(upper=max_parking)
 test_data['RequiredCarParkingSpaces'] = test_data['RequiredCarParkingSpaces'].clip(upper=max_parking) 
+
+# ============================================
+# Some Prints for anlysis
+# ============================================
+
 # print (train_data['TotalOfSpecialRequests'].value_counts())
 # print (test_data['TotalOfSpecialRequests'].value_counts()) #No issues with this feature.
 # print (train_data['ReservationStatus'].value_counts())
