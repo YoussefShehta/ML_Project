@@ -1,0 +1,4 @@
+run,k,dims,sil_train,sil_test,db_train,db_test,sil_shared,smallest_cluster_%,train_secs
+"Baseline (k=5, no PCA)",5,13,0.259,0.26,1.295,1.289,0.138,12.636,0.501
+Baseline + PCA 0.70 (k=5),5,3,0.399,0.395,0.951,0.953,0.138,12.662,0.137
+"Tuned (Optuna, k=5)",5,3,0.399,0.395,0.951,0.953,0.138,12.662,0.207
