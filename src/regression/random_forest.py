@@ -7,15 +7,14 @@ import pandas as pd
 
 # Load regression data
 X_train, X_test, y_train, y_test, preprocessor = load_regression_data()
-print("Training data shape:", X_train.shape)
-print("Testing data shape:", X_test.shape)
 
 # Create Random Forest pipeline
 model = Pipeline(steps=[
     ("preprocessor", preprocessor),
     ("regressor", RandomForestRegressor(
-    random_state=42,
-    n_jobs=-1
+    random_state=42, #ensures we get same results each time because random forest uses randomness but 42 has no specific meaning it can be any number
+    n_jobs=-1 #Uses all available CPU cores to build the Random Forest in parallel this can make training faster
+
 ))
 ])
 
@@ -34,6 +33,8 @@ print("Cross-Validation MAE:", -cv_scores.mean())
 # Train the Random Forest model on all training data
 model.fit(X_train, y_train)
 print("Random Forest model trained successfully!")
+
+#----------------------------------------------------------------------------------
 # Extract feature names after preprocessing
 fitted_preprocessor = model.named_steps["preprocessor"]
 feature_names = fitted_preprocessor.get_feature_names_out()
@@ -42,7 +43,7 @@ feature_names = fitted_preprocessor.get_feature_names_out()
 importances = model.named_steps["regressor"].feature_importances_
 
 # Combine importance of encoded columns belonging to the same original feature
-feature_importance = {}
+feature_importance = {} #dictionary stores information as key-value pairs
 
 for feature in X_train.columns:
     matching_indices = [
@@ -70,6 +71,7 @@ print(importance_df.to_string(index=False))
 print("\nFeature Importance Percentages:")
 importance_df["Importance (%)"] = importance_df["Importance"] * 100
 print(importance_df[["Feature", "Importance (%)"]].to_string(index=False))
+#----------------------------------------------------------------------------------
 
 # Make predictions on the testing data
 y_pred = model.predict(X_test)
@@ -87,7 +89,7 @@ print("RMSE:", rmse)
 print("R2 Score:", r2)
 
 # untuned random forest Results:
-# MAE: 8.4515
-# MSE: 242.7595
-# RMSE: 15.5807
-# R2 Score: 0.8531
+# MAE: 8.451527405422071
+# MSE: 242.75946032895365
+# RMSE: 15.580740044328884
+# R2 Score: 0.8530741463527347
