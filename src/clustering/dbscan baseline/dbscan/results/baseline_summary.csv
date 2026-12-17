@@ -1,0 +1,3 @@
+run,dims,clusters,noise_%,biggest_%,silhouette,davies_bouldin,sil_shared
+DBSCAN (no PCA),13,52,3.4438,19.2416,0.1878,1.4575,0.0649
+DBSCAN (PCA 0.70),3,6,0.244,49.3712,0.2542,1.6115,0.0666

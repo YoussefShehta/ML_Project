@@ -1,0 +1,8 @@
+Cluster,LeadTime,StaysInWeekNights,StaysInWeekendNights,TotalGuests,ADR,TotalOfSpecialRequests,BookingChanged_%,top_MarketSegment
+-1,114.0,2.0,1.0,4.0,171.3,3.0,29.1,Online TA (47%)
+0,50.0,2.0,1.0,2.0,99.0,0.0,17.2,Online TA (51%)
+1,50.0,2.0,1.0,2.0,108.0,1.0,14.9,Online TA (79%)
+2,54.0,2.0,1.0,2.0,118.1,2.0,16.1,Online TA (85%)
+3,60.0,2.0,1.0,2.0,120.0,3.0,21.0,Online TA (80%)
+4,91.0,2.0,1.0,2.0,111.9,4.0,25.9,Online TA (82%)
+5,56.0,2.5,1.0,3.0,139.4,4.0,26.9,Online TA (65%)
