@@ -10,10 +10,10 @@ import os
 import pandas as pd
 from joblib import Parallel, delayed
 
-from evaluate import cancel_range, evaluate, min_cluster_share
-from features import get_features
-from models import make_and_fit
-from preprocessing import NUMERIC_SCALERS, preprocess
+from shared.evaluate import cancel_range, evaluate, min_cluster_share
+from shared.features import get_features
+from kmeans.models import make_and_fit
+from shared.preprocessing import NUMERIC_SCALERS, preprocess
 
 K_RANGE = range(2, 11)
 PCA_OPTIONS = [None, 0.70]
@@ -48,7 +48,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--train", default="data/train_preprocessed.csv")
     p.add_argument("--test", default="data/test_preprocessed.csv")
-    p.add_argument("--out", default="results_ksweep")
+    p.add_argument("--out", default="kmeans/results/ksweep")
     args = p.parse_args()
     os.makedirs(args.out, exist_ok=True)
 

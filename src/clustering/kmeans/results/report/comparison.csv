@@ -1,0 +1,5 @@
+run,scaler,balance,pca_var,dims,k,init,n_init,sil_train,sil_test,db_train,db_test,sil_ref,min_cluster_%,max_cluster_%,cancel_range_train_pp,cancel_range_test_pp,passes_v2_40,passes_v2_42
+Baseline k=5 (no PCA),minmax,True,none,13,5,k-means++,10,0.2592,0.2601,1.295,1.2893,0.1377,12.6359,41.5741,24.2676,26.6855,False,False
+Baseline k=5 + PCA 0.70,minmax,True,0.7,3,5,k-means++,10,0.3986,0.3953,0.9514,0.9527,0.1377,12.6619,41.5007,23.8474,26.3857,False,True
+Optuna best k=5 (cap 42%),minmax,True,0.7697,3,5,k-means++,11,0.3986,0.3953,0.9514,0.9527,0.1377,12.6619,41.5007,23.8474,26.3857,False,True
+Optuna best overall (k=4),minmax,True,0.7756,3,4,k-means++,13,0.3628,0.3528,1.0187,1.0259,0.1383,14.0688,34.6368,23.6526,26.9185,True,True

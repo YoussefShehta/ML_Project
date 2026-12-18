@@ -8,13 +8,13 @@ import matplotlib.pyplot as plt
 import pandas as pd
 from sklearn.decomposition import PCA
 
-from evaluate import evaluate, min_cluster_share
-from features import get_features
-from models import make_and_fit
-from preprocessing import preprocess
-from profiling import describe_clusters, profile_clusters
+from shared.evaluate import evaluate, min_cluster_share
+from shared.features import get_features
+from kmeans.models import make_and_fit
+from shared.preprocessing import preprocess
+from shared.profiling import describe_clusters, profile_clusters
 
-OUT = "results_final"
+OUT = "kmeans/results/final"
 
 TUNED = {"n_clusters": 5, "pca_components": 0.7697, "init": "k-means++", "n_init": 11}
 

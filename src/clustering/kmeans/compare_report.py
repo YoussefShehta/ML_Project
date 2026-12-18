@@ -6,11 +6,11 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import adjusted_rand_score
 
-from evaluate import cancel_range, evaluate, min_cluster_share
-from features import get_features
-from models import make_and_fit
-from preprocessing import preprocess
-from profiling import cancel_spread, describe_clusters
+from shared.evaluate import cancel_range, evaluate, min_cluster_share
+from shared.features import get_features
+from kmeans.models import make_and_fit
+from shared.preprocessing import preprocess
+from shared.profiling import cancel_spread, describe_clusters
 
 
 def max_cluster_share(labels):
@@ -90,7 +90,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--train", default="data/train_preprocessed.csv")
     p.add_argument("--test", default="data/test_preprocessed.csv")
-    p.add_argument("--out", default="results_report")
+    p.add_argument("--out", default="kmeans/results/report")
     args = p.parse_args()
     os.makedirs(args.out, exist_ok=True)
 
