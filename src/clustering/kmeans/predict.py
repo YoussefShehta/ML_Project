@@ -12,12 +12,12 @@ SEGMENTS = ["Online TA", "Offline TA/TO", "Groups", "Direct", "Corporate"]
 
 
 def load_model():
-    paths = glob.glob("kmeans/**/kmeans_tuned.joblib", recursive=True)
+    folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results", "final")
+    paths = [f"{folder}/kmeans_tuned.joblib", "artifacts/clustering_KMeans.joblib"]
+    paths = [p for p in paths if os.path.exists(p)]
     if not paths:
         raise SystemExit("No saved model. Run this first: python -m kmeans.kmeans_final")
-    path = max(paths, key=os.path.getmtime)
-    saved = joblib.load(path)
-    folder = os.path.dirname(path)
+    saved = joblib.load(paths[0])
     medians = pd.read_csv(f"{folder}/cluster_medians.csv", index_col=0)
     profile = pd.read_csv(f"{folder}/cluster_profile.csv", index_col=0)
     return saved["preprocessor"], saved["model"], medians, profile, folder

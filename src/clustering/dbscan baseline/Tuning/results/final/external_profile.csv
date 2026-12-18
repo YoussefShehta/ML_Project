@@ -1,0 +1,5 @@
+Cluster,size,share_%,cancel_rate_%,cancel_lift,share_of_all_cancels_%,non_refund_%,transient_%,repeat_guest_%,prev_cancel_%,parking_%,waitlist_%,summer_%,top_customer_type,top_channel,top_meal,top_country
+-1,946,1.79,21.67,0.72,1.29,3.7,85.31,6.13,3.59,7.19,0.0,43.76,Transient (85%),TA/TO (77%),BB (86%),PRT (28%)
+0,9868,18.69,22.22,0.74,13.77,2.46,70.84,11.44,5.08,3.59,2.33,22.22,Transient (71%),TA/TO (64%),BB (84%),PRT (42%)
+1,40559,76.84,31.88,1.06,81.16,1.39,86.38,0.8,1.48,3.38,1.18,34.42,Transient (86%),TA/TO (88%),BB (75%),PRT (20%)
+2,1412,2.68,42.71,1.42,3.79,0.0,93.98,0.5,0.57,6.52,0.14,43.41,Transient (94%),TA/TO (82%),BB (90%),Other (22%)
