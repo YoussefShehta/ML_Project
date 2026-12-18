@@ -1,4 +1,0 @@
-cluster,size,LeadTime_mean,Nights_mean,Adults_mean,Kids_mean,ADR_mean,SpecialReq_mean,Parking_rate,Repeated_rate,Top_MarketSegment,Top_CustomerType
-0,20625,10.63,2.52,1.7,0.12,110.48,0.65,0.04,0.0,Online TA,Transient
-1,56673,148.45,3.19,1.92,0.09,104.89,0.51,0.02,0.0,Online TA,Transient
-2,2032,35.9,1.69,1.33,0.03,64.23,0.63,0.11,1.0,Corporate,Transient
