@@ -7,6 +7,7 @@ import pandas as pd
 import streamlit as st
 
 # The K-Means model needs the files in this folder
+sys.path.append("src/clustering")
 sys.path.append("src/clustering/kmeans")
 from shared.features import get_features
 
