@@ -20,12 +20,12 @@ def load_regression_data(scale_numeric=False, dense_output=False):
     # Drop the target and columns that would leak outcomes or identify
     # reservation status. These fields are not valid predictors for ADR.
     columns_to_drop = [
-    "ADR",
-    "IsCanceled",
-    "ReservationStatus",
-    "ReservationStatusDate",
-    "DepositType",
-    "AssignedRoomType"
+    "ADR", #Target leakage: ADR is the value we want to predict
+    "IsCanceled", #reveal the reservation's  outcome
+    "ReservationStatus", #reveal the reservation's eventual outcome
+    "ReservationStatusDate", #reveal the reservation's eventual outcome
+    "DepositType", #malhash 3elaka be ADR prediction
+    "AssignedRoomType" #Target leakage: may be determined after the initial reservation
 ]
 
     missing_columns = [

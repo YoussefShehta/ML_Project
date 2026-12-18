@@ -12,9 +12,8 @@ X_train, X_test, y_train, y_test, preprocessor = load_regression_data()
 model = Pipeline(steps=[
     ("preprocessor", preprocessor),
     ("regressor", RandomForestRegressor(
-    random_state=42, #ensures we get same results each time because random forest uses randomness but 42 has no specific meaning it can be any number
-    n_jobs=-1 #Uses all available CPU cores to build the Random Forest in parallel this can make training faster
-
+    random_state=42, #same results each time 
+    n_jobs=-1 #Uses all available CPU cores in parallel 
 ))
 ])
 
@@ -33,45 +32,6 @@ print("Cross-Validation MAE:", -cv_scores.mean())
 # Train the Random Forest model on all training data
 model.fit(X_train, y_train)
 print("Random Forest model trained successfully!")
-
-#----------------------------------------------------------------------------------
-# Extract feature names after preprocessing
-fitted_preprocessor = model.named_steps["preprocessor"]
-feature_names = fitted_preprocessor.get_feature_names_out()
-
-# Get Random Forest feature importance
-importances = model.named_steps["regressor"].feature_importances_
-
-# Combine importance of encoded columns belonging to the same original feature
-feature_importance = {} #dictionary stores information as key-value pairs
-
-for feature in X_train.columns:
-    matching_indices = [
-        i for i, name in enumerate(feature_names)
-        if name == f"num__{feature}"
-        or name.startswith(f"cat__{feature}_")
-    ]
-
-    feature_importance[feature] = sum(importances[i] for i in matching_indices)
-
-# Create and sort the results
-importance_df = pd.DataFrame({
-    "Feature": feature_importance.keys(),
-    "Importance": feature_importance.values()
-})
-
-importance_df = importance_df.sort_values(
-    by="Importance",
-    ascending=False
-)
-
-print("\nRandom Forest Feature Importance:")
-print(importance_df.to_string(index=False))
-
-print("\nFeature Importance Percentages:")
-importance_df["Importance (%)"] = importance_df["Importance"] * 100
-print(importance_df[["Feature", "Importance (%)"]].to_string(index=False))
-#----------------------------------------------------------------------------------
 
 # Make predictions on the testing data
 y_pred = model.predict(X_test)
