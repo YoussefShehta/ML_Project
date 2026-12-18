@@ -6,6 +6,7 @@ from src.regression.regression_preprocessing import load_regression_data
 from sklearn.model_selection import GridSearchCV
 import pandas as pd
 import optuna
+import joblib
 from sklearn.model_selection import cross_val_score
 
 # Load regression data

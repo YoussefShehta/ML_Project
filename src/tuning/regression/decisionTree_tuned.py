@@ -1,4 +1,5 @@
 #RANDOMIZED SEARCH DECISION TREE
+import joblib
 from sklearn.tree import DecisionTreeRegressor
 from sklearn.pipeline import Pipeline
 from src.regression.regression_preprocessing import load_regression_data
@@ -51,6 +52,7 @@ print("Best CV R2 Score:", random_search.best_score_)
 
 # Get the best model
 best_model = random_search.best_estimator_
+joblib.dump(best_model, "artifacts/regression_DecisionTree.joblib", compress=3)
 
 
 # Make predictions

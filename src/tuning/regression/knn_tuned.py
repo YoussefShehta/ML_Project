@@ -1,4 +1,5 @@
 #Optuna KNN Regression
+import joblib
 import optuna
 from sklearn import set_config
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
@@ -61,6 +62,7 @@ best_model = Pipeline(steps=[
     ("regressor", KNeighborsRegressor(algorithm="brute", **study.best_params))
 ])
 best_model.fit(X_train, y_train)
+joblib.dump(best_model, "artifacts/regression_KNN.joblib", compress=3)
 
 # Make predictions on the test data
 y_pred_optuna = best_model.predict(X_test)

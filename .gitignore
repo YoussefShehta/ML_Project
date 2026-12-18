@@ -13,3 +13,6 @@ __pycache__/
 # Jupyter and editor temporary files
 .ipynb_checkpoints/
 tempCodeRunnerFile.py
+
+# Large; rebuild with src/tuning/regression/random_forest_tuning.py
+artifacts/regression_RandomForest.joblib

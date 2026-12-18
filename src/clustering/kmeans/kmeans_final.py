@@ -1,5 +1,6 @@
 import os
 import time
+from pathlib import Path
 
 import joblib
 import matplotlib
@@ -14,7 +15,7 @@ from models import make_and_fit
 from preprocessing import preprocess
 from profiling import describe_clusters, profile_clusters
 
-OUT = "results_final"
+OUT = Path(__file__).parent / "results_final"
 
 TUNED = {"n_clusters": 5, "pca_components": 0.7697, "init": "k-means++", "n_init": 11}
 
@@ -94,11 +95,16 @@ def main():
     # after the loop, pre / Xtr / model belong to the tuned run
     describe = describe_clusters(full_train, model.labels_)
     describe.to_csv(f"{OUT}/cluster_medians.csv")
-    profile_clusters(full_train, model.labels_).to_csv(f"{OUT}/cluster_profile.csv")
+    profile = profile_clusters(full_train, model.labels_)
+    profile.to_csv(f"{OUT}/cluster_profile.csv")
     print(describe.to_string())
     plot_k_curves(Xtr)
     plot_clusters(Xtr, model.labels_)
-    joblib.dump({"preprocessor": pre, "model": model}, f"{OUT}/kmeans_tuned.joblib")
+    joblib.dump(
+        {"preprocessor": pre, "model": model, "profile": describe.join(profile)},
+        "artifacts/clustering_KMeans.joblib",
+        compress=3,
+    )
 
 
 if __name__ == "__main__":
