@@ -28,6 +28,7 @@ print("Cross-Validation MAE:", -cv_scores.mean()) #A lower cross-validation MAE 
 
 # Train the Linear Regression model on all training data
 model.fit(X_train, y_train)
+joblib.dump(model, "artifacts/regression_LinearRegression.joblib", compress=3)
 
 # Make predictions on the testing data
 y_pred = model.predict(X_test)
