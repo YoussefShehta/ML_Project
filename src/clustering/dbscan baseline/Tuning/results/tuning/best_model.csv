@@ -1,0 +1,2 @@
+EPS,Min Samples,Metric,PCA,Clusters,Noise (%),Biggest (%),Smallest (%),Silhouette,Davies-Bouldin,Shared Silhouette,Cluster Sizes
+0.375,906,manhattan,0.95,2,6.6957,80.37,12.9343,0.2283,1.4208,0.1659,"[33933, 5461]"

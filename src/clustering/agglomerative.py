@@ -9,7 +9,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.cluster import AgglomerativeClustering
 from sklearn.metrics import silhouette_score, davies_bouldin_score
-from sklearn.base import BaseEstimator, TransformerMixin, clone
+from sklearn.base import clone
 import optuna
 from optuna.samplers import GridSampler
 from scipy.cluster.hierarchy import dendrogram, linkage as scipy_linkage
