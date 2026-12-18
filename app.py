@@ -8,7 +8,7 @@ import streamlit as st
 
 # The K-Means model needs the files in this folder
 sys.path.append("src/clustering/kmeans")
-from features import get_features
+from shared.features import get_features
 
 st.title("Hotel booking predictor")
 
