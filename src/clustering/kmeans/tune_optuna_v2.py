@@ -6,11 +6,11 @@ import numpy as np
 import optuna
 import pandas as pd
 
-from evaluate import cancel_range, evaluate, min_cluster_share
-from features import get_features
-from models import make_and_fit
-from preprocessing import NUMERIC_SCALERS, preprocess
-from profiling import cancel_spread, describe_clusters, profile_clusters
+from shared.evaluate import cancel_range, evaluate, min_cluster_share
+from shared.features import get_features
+from kmeans.models import make_and_fit
+from shared.preprocessing import NUMERIC_SCALERS, preprocess
+from shared.profiling import cancel_spread, describe_clusters, profile_clusters
 
 SIL_MIN = 0.30
 DB_MAX = 1.20
@@ -108,7 +108,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--train", default="data/train_preprocessed.csv")
     p.add_argument("--test", default="data/test_preprocessed.csv")
-    p.add_argument("--out", default="results_optuna_v2")
+    p.add_argument("--out", default="kmeans/results/optuna_v2")
     p.add_argument("--trials", type=int, default=N_TRIALS)
     p.add_argument("--startup", type=int, default=N_STARTUP)
     args = p.parse_args()

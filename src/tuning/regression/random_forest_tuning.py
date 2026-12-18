@@ -177,6 +177,11 @@ optuna_best_model = Pipeline(steps=[
 ])
 
 optuna_best_model.fit(X_train, y_train)
+joblib.dump(
+    optuna_best_model,
+    "artifacts/regression_RandomForest.joblib",
+    compress=3,
+)
 
 # Make predictions on the test data
 y_pred_optuna = optuna_best_model.predict(X_test)

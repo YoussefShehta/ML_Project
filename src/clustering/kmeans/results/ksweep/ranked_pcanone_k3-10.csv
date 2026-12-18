@@ -1,0 +1,16 @@
+run,scaler,bin_cat,bin_cat_w,pca,dims,k,sil_train,sil_test,db_train,db_test,sil_ref,min_cluster_%,cancel_range_pp
+minmax|bal|nopca|k5,minmax,bal,0.111,none,13,5,0.2592,0.2601,1.295,1.2893,0.1377,12.6359,24.2676
+minmax|bal|nopca|k3,minmax,bal,0.111,none,13,3,0.2444,0.2408,1.4863,1.4785,0.132,17.4463,14.0047
+minmax|bal|nopca|k4,minmax,bal,0.111,none,13,4,0.241,0.2377,1.3336,1.3311,0.1383,14.012,23.977
+robust|bal|nopca|k5,robust,bal,0.734,none,13,5,0.1787,0.1778,1.5519,1.5588,0.1549,9.7203,23.2561
+robust|bal|nopca|k3,robust,bal,0.734,none,13,3,0.1778,0.1788,1.7828,1.7696,0.1594,23.4978,17.0809
+robust|bal|nopca|k4,robust,bal,0.734,none,13,4,0.171,0.1742,1.6395,1.6329,0.146,12.8467,23.3592
+robust|raw|nopca|k5,robust,raw,1.0,none,13,5,0.1674,0.1665,1.6224,1.6309,0.154,9.834,23.3927
+robust|raw|nopca|k3,robust,raw,1.0,none,13,3,0.1624,0.1635,1.8818,1.8724,0.1568,23.5096,17.8093
+standard|raw|nopca|k3,standard,raw,1.0,none,13,3,0.1621,0.1623,1.9419,1.9454,0.1621,24.727,15.3119
+robust|raw|nopca|k4,robust,raw,1.0,none,13,4,0.1607,0.1638,1.7186,1.7128,0.145,13.2304,23.7367
+standard|raw|nopca|k5,standard,raw,1.0,none,13,5,0.1569,0.1589,1.6889,1.6897,0.1569,9.4313,22.6794
+standard|raw|nopca|k6,standard,raw,1.0,none,13,6,0.1563,0.1506,1.6623,1.6738,0.1563,6.6389,24.9241
+robust|raw|nopca|k6,robust,raw,1.0,none,13,6,0.1557,0.1547,1.6661,1.6703,0.1304,7.3968,28.812
+standard|raw|nopca|k7,standard,raw,1.0,none,13,7,0.1485,0.148,1.6055,1.6161,0.1485,6.9113,27.3286
+standard|raw|nopca|k4,standard,raw,1.0,none,13,4,0.1436,0.1491,1.8128,1.8035,0.1436,13.0433,22.0476

@@ -1,0 +1,20 @@
+{
+  "seed_stability": {
+    "ari_mean": 0.998218049534237,
+    "ari_std": 0.0009679772954620025
+  },
+  "temporal_check": {
+    "fit_rows_2015_2016": 51822,
+    "unseen_rows_2017": 27508,
+    "silhouette_fit": 0.37663970179042283,
+    "silhouette_unseen": 0.3549249786398257,
+    "dbi_fit": 1.0456000671706283,
+    "dbi_unseen": 1.078342777777572,
+    "max_cluster_share_shift": 0.0590174764460758
+  },
+  "onehot_ablation": {
+    "k": 6,
+    "silhouette": 0.7194153914886103,
+    "davies_bouldin": 0.6662769920892674
+  }
+}

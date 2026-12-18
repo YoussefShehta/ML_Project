@@ -1,0 +1,5 @@
+,Baseline k=5 (no PCA),Baseline k=5 + PCA 0.70,Optuna best k=5 (cap 42%),Optuna best overall (k=4)
+Baseline k=5 (no PCA),1.0,0.9907,0.9907,0.3781
+Baseline k=5 + PCA 0.70,0.9907,1.0,1.0,0.3785
+Optuna best k=5 (cap 42%),0.9907,1.0,1.0,0.3785
+Optuna best overall (k=4),0.3781,0.3785,0.3785,1.0

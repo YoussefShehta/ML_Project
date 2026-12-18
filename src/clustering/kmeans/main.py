@@ -4,11 +4,11 @@ import time
 
 import pandas as pd
 
-from evaluate import cancel_range, evaluate, min_cluster_share
-from features import get_features
-from models import make_and_fit
-from preprocessing import NUMERIC_SCALERS, preprocess
-from profiling import cancel_spread, describe_clusters, profile_clusters
+from shared.evaluate import cancel_range, evaluate, min_cluster_share
+from shared.features import get_features
+from kmeans.models import make_and_fit
+from shared.preprocessing import NUMERIC_SCALERS, preprocess
+from shared.profiling import cancel_spread, describe_clusters, profile_clusters
 
 K_RANGE = range(2, 9)
 PCA_OPTIONS = [None, 0.90]
@@ -78,7 +78,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--train", default="data/train_preprocessed.csv")
     p.add_argument("--test", default="data/test_preprocessed.csv")
-    p.add_argument("--out", default="results")
+    p.add_argument("--out", default="kmeans/results/grid")
     args = p.parse_args()
     os.makedirs(args.out, exist_ok=True)
 
