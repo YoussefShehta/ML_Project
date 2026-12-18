@@ -1,16 +1,15 @@
 import pandas as pd
-import matplotlib.pyplot as plt
 from sklearn.tree import DecisionTreeRegressor
 from sklearn.pipeline import Pipeline
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from src.regression.regression_preprocessing import load_regression_data
-import matplotlib.pyplot as plt
-
 
 # Load data and preprocessing steps
 X_train, X_test, y_train, y_test, preprocessor = load_regression_data()
 
 # Untuned Decision Tree
+#No scaling needed 
+#Understandable
 decision_tree_model = Pipeline(steps=[
     ("preprocessor", preprocessor),
     ("regressor", DecisionTreeRegressor(random_state=42))
@@ -34,18 +33,8 @@ print("MSE:", mse_dt)
 print("RMSE:", rmse_dt)
 print("R2 Score:", r2_dt)
 
-plt.figure(figsize=(8, 6))
-
-plt.scatter(y_test, y_pred_dt, alpha=0.3)
-
-plt.xlabel("Actual ADR")
-plt.ylabel("Predicted ADR")
-plt.title("Decision Tree: Actual vs Predicted ADR")
-
-plt.plot(
-    [y_test.min(), y_test.max()],
-    [y_test.min(), y_test.max()],
-    'r--'
-)
-
-plt.show()
+# Decision Tree Results:
+# MAE: 10.919752747599492
+# MSE: 472.2764061922737
+# RMSE: 21.731921364487626
+# R2 Score: 0.7141630894909909

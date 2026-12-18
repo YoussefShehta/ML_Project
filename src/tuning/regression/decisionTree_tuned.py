@@ -21,10 +21,10 @@ decision_tree_model = Pipeline(steps=[
 
 # Define hyperparameter distributions
 param_distributions = {
-    "regressor__max_depth": [None, 5, 10, 15, 20, 25, 30, 40, 50],
-    "regressor__min_samples_split": randint(2, 31),
-    "regressor__min_samples_leaf": randint(1, 21),
-    "regressor__max_features": [None, "sqrt", "log2"]
+    "regressor__max_depth": [None, 5, 10, 15, 20, 25, 30, 40, 50], #None = no limit on depth
+    "regressor__min_samples_split": randint(2, 31), #large values = simpler model, less overfitting
+    "regressor__min_samples_leaf": randint(1, 21),  #small values = more complex model, more overfitting
+    "regressor__max_features": [None, "sqrt", "log2"] 
 }
 
 
@@ -32,12 +32,12 @@ param_distributions = {
 random_search = RandomizedSearchCV(
     estimator=decision_tree_model,
     param_distributions=param_distributions,
-    n_iter=50,
-    cv=5,
+    n_iter=50, #number of parameter settings sampled istead of trying all combinations
+    cv=5, #data is split into 5 folds for cross-validation, so each model is trained and validated 5 times on different subsets of the data
     scoring="r2",
-    n_jobs=-1,
-    verbose=1,
-    random_state=42
+    n_jobs=-1, 
+    verbose=1, 
+    random_state=42 #meaning that if you run the code multiple times with the same random seed, you will get the same results each time.
 )
 
 

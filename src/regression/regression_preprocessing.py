@@ -60,12 +60,12 @@ def load_regression_data(scale_numeric=False, dense_output=False):
     # Standardization is optional because tree models are scale-invariant,
     # while distance-based models such as KNN require comparable feature scales.
     numerical_steps = [
-        ("imputer", SimpleImputer(strategy="median"))
+        ("imputer", SimpleImputer(strategy="median")) #meadian byt2sar bel outliers a2l mn el mean
     ]
     if scale_numeric:
-        numerical_steps.append(("scaler", StandardScaler()))
-    numerical_transformer = Pipeline(steps=numerical_steps)
-
+        numerical_steps.append(("scaler", StandardScaler())) #mean close to 0 and std close to 1,
+    numerical_transformer = Pipeline(steps=numerical_steps)  #lw 3ndna col with sale kbeer 0:1000 
+                                            #w col with scale 0:5 el col el kbeer hy8aty 3la el distance 
     # Categorical preprocessing: unseen or missing categories are represented
     # by a constant value, then one-hot encoded into binary indicator columns.
     categorical_transformer = Pipeline(steps=[

@@ -4,7 +4,8 @@ from sklearn.neighbors import KNeighborsRegressor
 from sklearn.pipeline import Pipeline
 
 from src.regression.regression_preprocessing import load_regression_data
-
+#simple
+#good baseline for comparison
 
 # Load data and preprocessing steps
 X_train, X_test, y_train, y_test, preprocessor = load_regression_data(
@@ -34,3 +35,9 @@ print("MAE:", mae_knn)
 print("MSE:", mse_knn)
 print("RMSE:", rmse_knn)
 print("R2 Score:", r2_knn)
+
+# KNN Results:
+# MAE: 14.218153918970085
+# MSE: 497.1795509174556
+# RMSE: 22.29752342565101
+# R2 Score: 0.6990909032524375
