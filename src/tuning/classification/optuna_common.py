@@ -23,7 +23,7 @@ def tune_and_evaluate(name, build_model, suggest_params, n_trials):
             pipe, x_train, y_train, cv=TUNING_CV, scoring="roc_auc", n_jobs=-1
         ).mean()
 
-    optuna.logging.set_verbosity(optuna.logging.WARNING)
+    optuna.logging.set_verbosity(optuna.logging.CRITICAL)
     study = optuna.create_study(
         direction="maximize", sampler=optuna.samplers.TPESampler(seed=SEED)
     )
